@@ -115,14 +115,16 @@ class AIProcessor:
 
                 target_dir.mkdir(parents=True, exist_ok=True)
 
-                # 生成新的文件名
+                # 生成新的文件名：SxxExx - 原文件名（保留压制组/压制信息，不影响 Emby 刮削）
                 if episode_type in ["special", "ova"]:
-                    new_video_filename = f"S00E{tmdb_episode:02d}{source_path.suffix}"
+                    new_video_filename = (
+                        f"S00E{tmdb_episode:02d} - {source_path.name}"
+                    )
                 elif episode_type == "movie":
                     new_video_filename = source_path.name
                 else:
                     new_video_filename = (
-                        f"S{tmdb_season:02d}E{tmdb_episode:02d}{source_path.suffix}"
+                        f"S{tmdb_season:02d}E{tmdb_episode:02d} - {source_path.name}"
                     )
 
                 # 1. 添加视频文件自身的映射
